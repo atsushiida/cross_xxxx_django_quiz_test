@@ -1,0 +1,267 @@
+/* 共通スタイル */
+
+/* カードコンポーネント */
+.auth-card {
+  border-radius: 15px;
+  border: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.auth-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 入力グループのスタイリング */
+.auth-input-group .input-group-text {
+  border-radius: 8px 0 0 8px;
+  border-right: none;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+}
+
+.auth-input-group .form-control {
+  border-radius: 0 8px 8px 0;
+  border-left: none;
+  padding: 12px 15px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* フォーカス時のスタイル */
+.auth-input-group .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  border-color: #86b7fe;
+  transform: translateY(-1px);
+}
+
+.auth-input-group.success .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+  border-color: #86cfb0;
+}
+
+/* ボタンスタイル */
+.auth-btn {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.auth-btn:active {
+  transform: translateY(0);
+}
+
+.auth-btn-primary {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border: none;
+}
+
+.auth-btn-primary:hover {
+  background: linear-gradient(135deg, #0056b3, #004085);
+}
+
+.auth-btn-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34);
+  border: none;
+}
+
+.auth-btn-success:hover {
+  background: linear-gradient(135deg, #1e7e34, #155724);
+}
+
+/* エラーメッセージ */
+.auth-error {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.auth-error i {
+  margin-right: 0.25rem;
+}
+
+/* アラート */
+.auth-alert {
+  border-radius: 8px;
+  border: none;
+  padding: 15px 20px;
+}
+
+.auth-alert-danger {
+  background: linear-gradient(135deg, #f8d7da, #f1aeb5);
+  color: #721c24;
+}
+
+/* フォームラベル */
+.auth-label {
+  font-weight: 600;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.auth-required {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+/* ヘルプテキスト */
+.auth-help-text {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+/* 区切り線 */
+.auth-divider {
+  margin: 2rem 0;
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #dee2e6, transparent);
+}
+
+/* ナビゲーションリンク */
+.auth-nav-link {
+  text-decoration: none;
+  color: #6c757d;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.auth-nav-link:hover {
+  color: #495057;
+  text-decoration: underline;
+}
+
+/* タイトルセクション */
+.auth-title {
+  margin-bottom: 2rem;
+}
+
+.auth-title h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.auth-title .lead {
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+/* アニメーション */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* メッセージシステム */
+/* メッセージ用の固定位置エリア */
+.message-container {
+  position: fixed;
+  top: 80px; /* ナビバーの高さを考慮 */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1050; /* Bootstrapのモーダルより上に表示 */
+  width: 90%;
+  max-width: 600px;
+  pointer-events: none; /* 背景要素への影響を防ぐ */
+}
+
+.message-container .alert {
+  pointer-events: auto; /* アラート自体はクリック可能 */
+  margin-bottom: 10px;
+  animation: slideDown 0.4s ease-out;
+}
+
+/* メッセージの表示アニメーション */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* メッセージの消去アニメーション */
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.alert.fade-out {
+  animation: slideUp 0.4s ease-out forwards;
+}
+
+/* メインコンテンツエリア */
+.main-content {
+  padding-top: 2rem; /* メッセージエリアとの適切な間隔 */
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .auth-card {
+    margin: 1rem;
+    border-radius: 12px;
+  }
+  
+  .auth-title h1 {
+    font-size: 2rem;
+  }
+  
+  .auth-title .lead {
+    font-size: 1rem;
+  }
+  
+  .auth-input-group .input-group-text,
+  .auth-input-group .form-control {
+    padding: 10px 12px;
+  }
+  
+  .message-container {
+    width: 95%;
+    top: 70px;
+  }
+}
+
+@media (max-width: 576px) {
+  .auth-title h1 {
+    font-size: 1.75rem;
+  }
+  
+  .auth-btn {
+    padding: 12px 20px;
+  }
+  
+  .message-container {
+    top: 65px;
+  }
+}

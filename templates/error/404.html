@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title%}
+<div class="h1"> Sorry! Page Not Found</div>
+{% endblock %}
+{% block content %}
+<section>
+    <div>
+        <label>
+            404 Not Found<br>お探しのページが見つかりませんでした。<br>
+            <a class="hover-under" href="{% url 'quizzes:quiz_list' %}">
+                トップページへ戻る
+            </a>
+        </label>
+    </div>
+</section>
+{% endblock %}

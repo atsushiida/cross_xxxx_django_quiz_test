@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}
+  <div class="h1">クイズ詳細ページ</div>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/basic_style.css' %}">
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card auth-card">
+      <div class="card-body p-5">
+        <h2 class="text-primary mb-4">{{ quiz.title }}</h2>
+        <dl>
+          <dt><strong>質問:</strong></dt>
+          <dd class="mb-3">{{ quiz.question }}</dd>
+          <dt><strong>答え:</strong></dt>
+          <dd class="mb-3">{{ quiz.answer }}</dd>
+        </dl>
+        <p class="text-muted">
+          <small>
+            作成者: {{ quiz.author.get_full_name }} | 作成日: {{ quiz.created_at|date:"Y年m月d日 H:i" }}
+          </small>
+        </p>
+        <div class="d-grid gap-2 mt-4">
+          <a href="{% url 'quizzes:quiz_list' %}" class="btn btn-outline-secondary auth-btn">
+            クイズ一覧に戻る
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap5のCDNを設定 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"></script>
+    <title>Account</title>
+  </head>
+
+  <body>
+    <!-- ナビバー -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'quizzes:quiz_list' %}">QuizApp</a>
+        <div class="collapse navbar-collapse">
+          <ul class="navbar-nav ms-auto">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <span class="nav-link">ようこそ {{ user.first_name }} {{ user.last_name }}</span>
+            </li>
+            <li class="nav-item">
+              <form action="{% url 'accounts:logout' %}" method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger">Logout</button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a href="{% url 'accounts:signup' %}" class="btn btn-outline-primary me-2">Signup</a>
+            </li>
+            <li class="nav-item">
+              <a href="{% url 'accounts:login' %}" class="btn btn-outline-success">Login</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- メッセージ表示 (固定位置) -->
+    {% if messages %}
+      <div class="message-container">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show message-alert" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <!-- メインコンテンツ -->
+    <div class="container main-content">
+      <div class="row justify-content-center">
+        <div class="col-md-16">
+          <div class="card shadow-sm">
+            <div class="card-body text-center">
+              {% block title %}
+              {% endblock %}
+              {% block content %}
+              {% endblock %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // すべてのメッセージアラートを取得
+        const alerts = document.querySelectorAll('.message-alert');
+        
+        alerts.forEach(function(alert) {
+          // 3秒後に自動的にフェードアウト
+          setTimeout(function() {
+            // フェードアウトアニメーションを適用
+            alert.classList.add('fade-out');
+            
+            // アニメーション完了後に要素を削除
+            setTimeout(function() {
+              if (alert.parentNode) {
+                alert.parentNode.removeChild(alert);
+              }
+            }, 400); // アニメーション時間と同じ
+          }, 3000); // 3秒後に開始
+        });
+        
+        // 手動で閉じるボタンがクリックされた場合の処理
+        const closeButtons = document.querySelectorAll('.message-alert .btn-close');
+        closeButtons.forEach(function(button) {
+          button.addEventListener('click', function() {
+            const alert = this.closest('.message-alert');
+            alert.classList.add('fade-out');
+            setTimeout(function() {
+              if (alert.parentNode) {
+                alert.parentNode.removeChild(alert);
+              }
+            }, 400);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

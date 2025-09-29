@@ -1,0 +1,17 @@
+.venv
+__pyache__
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+# Django
+db.sqlite3
+*.log
+# VSCode
+.vscode/
+# OS
+.DS_Store
+Thumbs.db
+# その他
+.env

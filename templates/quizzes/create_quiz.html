@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}
+<div class="auth-title text-center">
+    {% if is_edit %}
+    <h1 class="text-primary">クイズ編集</h1>
+    <p class="lead">クイズ内容を編集しましょう</p>
+    {% else %}
+    <h1 class="text-primary">クイズ作成</h1>
+    <p class="lead">新しいクイズを作成しましょう</p>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/basic_style.css' %}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card auth-card">
+      <div class="card-body p-5">
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3 auth-input-group">
+              <label class="auth-label">{{ field.label }}{% if field.field.required %}<span class="auth-required">*</span>{% endif %}</label>
+              {% render_field field class="form-control" %}
+              {% if field.help_text %}
+                <small class="auth-help-text">{{ field.help_text }}</small>
+              {% endif %}
+              {% for error in field.errors %}
+                <div class="auth-error"><i class="bi bi-exclamation-circle"></i>{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-outline-primary auth-btn">
+              <i class="bi bi-plus-circle me-2"></i>
+              {% if is_edit %}
+              クイズを更新
+              {% else %}
+              クイズを作成
+              {% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

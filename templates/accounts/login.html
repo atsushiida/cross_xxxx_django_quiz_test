@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}
+<div class="auth-title text-center">
+  <h1 class="text-success">ログイン</h1>
+  <p class="lead">アカウントにログインしてクイズを続けましょう</p>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- CSS読み込み -->
+<link rel="stylesheet" href="{% static 'css/basic_style.css' %}">
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-5">
+    <div class="card auth-card">
+      <div class="card-body p-5">
+        {% if form.non_field_errors %}
+          <div class="alert auth-alert auth-alert-danger" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+        
+        <form method="POST" novalidate>
+          {% csrf_token %}
+          
+          {% for field in form %}
+            <div class="mb-4">
+              <label for="{{ field.id_for_label }}" class="auth-label">
+                {{ field.label }}
+                {% if field.field.required %}
+                  <span class="auth-required">*</span>
+                {% endif %}
+              </label>
+              
+              {% if field.name == 'username' %}
+                <div class="input-group auth-input-group success">
+                  <span class="input-group-text bg-success text-white">
+                    <i class="bi bi-person-circle"></i>
+                  </span>
+                  {{ field|add_class:"form-control form-control-lg" }}
+                </div>
+              {% elif field.name == 'password' %}
+                <div class="input-group auth-input-group success">
+                  <span class="input-group-text bg-success text-white">
+                    <i class="bi bi-key"></i>
+                  </span>
+                  {{ field|add_class:"form-control form-control-lg" }}
+                </div>
+              {% else %}
+                {{ field|add_class:"form-control form-control-lg auth-input-group" }}
+              {% endif %}
+              
+              {% if field.errors %}
+                <div class="auth-error">
+                  <i class="bi bi-exclamation-circle"></i>
+                  {{ field.errors.0 }}
+                </div>
+              {% endif %}
+              
+              {% if field.help_text %}
+                <div class="auth-help-text">
+                  {{ field.help_text }}
+                </div>
+              {% endif %}
+            </div>
+          {% endfor %}
+          
+          <div class="d-grid gap-2 mb-4">
+            <button type="submit" class="btn btn-success btn-lg py-3 auth-btn auth-btn-success">
+              <i class="bi bi-box-arrow-in-right me-2"></i>
+              ログイン
+            </button>
+          </div>
+          
+          <div class="text-center mb-3">
+            <a href="#" class="auth-nav-link">
+              パスワードをお忘れですか？
+            </a>
+          </div>
+          
+          <div class="text-center">
+            <a href="{% url 'quizzes:quiz_list' %}" class="btn btn-outline-secondary auth-btn">
+              <i class="bi bi-arrow-left me-2"></i>
+              戻る
+            </a>
+          </div>
+        </form>
+        
+        <hr class="auth-divider">
+        
+        <div class="text-center">
+          <p class="text-muted mb-2">アカウントをお持ちでない方</p>
+          <a href="{% url 'accounts:signup' %}" class="btn btn-outline-primary auth-btn">
+            <i class="bi bi-person-plus me-2"></i>
+            新規登録
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
